@@ -329,7 +329,7 @@
     <p>That is missing from the commodity side. I noticed you added the 15-minute time frame for commodity markets, which I think is genius. It added real excitement: a clock, a quick result, a reason to watch. But I think there is more to be done. A 15-minute market has no build-up and no story, and one feels the same as the next. Game Day is aimed at that next step: capturing the excitement of game day for commodity trades. It copies the build-up of a big game on purpose, because I think that build-up is what gets a sports fan excited before kickoff, and the same psychology can work here.</p>
     <p>On the days that can move a commodity's price the most, such as a Fed rate decision or the US PPI inflation report, we mark the listing as a Game Day and put a short explanation and both sides of the argument directly below it, on For You and on Commodities.</p>
     <button class="play" id="play">▶ Play US PPI day</button>
-    <p class="playnote">Press it and watch the US PPI card on the phone: it jumps to Tuesday morning, counts down to the 8:30 report, and shows gold moving when the number lands. Everything in the phone is clickable.</p>
+    <p class="playnote">Press it and watch the US PPI card in the demo phone: it jumps to Tuesday morning, counts down to the 8:30 report, and shows gold moving when the number lands. Everything in the demo is clickable.</p>
     <p class="fine">Event names, settlement times and rule wording are from Kalshi's public API (demo environment), Dec 10, 2026. Every price, line, chart, balance and order is simulated. Independent project, not affiliated with or endorsed by Kalshi.</p>
   </div>
 </div>
@@ -371,6 +371,19 @@
   .dgrid small{color:#078f62}.dgrid b,.pgrid b,.rail2 b{color:#111}
   .dgrid em{background:#eef7f2;color:#111}
   .dist .fine{color:#555}
+  /* phones and narrow screens */
+  @media(max-width:880px){
+    html,body{overflow-x:hidden}
+    .stage{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:18px 16px 30px}
+    .side{display:contents}
+    .side .tag{order:1;align-self:flex-start}.side .sec{order:1}.side h1{order:1;font-size:40px;margin-bottom:12px}
+    .side .play{order:2;align-self:stretch;margin:4px 0 8px}.side .playnote{order:2;margin:0 0 16px;font-size:13px}
+    .phone{order:3;align-self:center;width:100%;max-width:400px;height:760px;border-radius:44px;margin-bottom:26px}
+    .side p{order:4}.side .fine{order:5}
+    .dist{padding:28px 16px 40px}.dist h2{font-size:32px}
+    .pgrid i{font-size:38px}
+  }
+  @media(max-width:560px){.pgrid,.dgrid{grid-template-columns:1fr}}
   .dist>p{color:#555;max-width:640px;margin:0 0 22px}
   .dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
   @media(max-width:880px){.dgrid{grid-template-columns:1fr 1fr}}
