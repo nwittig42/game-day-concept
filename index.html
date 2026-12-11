@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Day for commodities (unofficial concept)</title>
+<meta name="claude:search" content="An unofficial product concept page called Game Day for commodities. It shows a clickable phone prototype of a trading app where economic reports are presented like sports games, with a countdown, two sides and a play button that runs the day. Below it are an evidence section with sourced numbers and a distribution plan using creators, economists, a debate and clips. Light page with green headings.">
+<style>
+  :root{--ink:#111;--mute:#8b8b8b;--soft:#b9b9b9;--line:#ececec;--green:#0aab76;--greenbtn:#22c08a;--red:#d63c33;
+    --gold:#d4a017;--silver:#9aa3ab;--copper:#c8733a;
+    --cond:"Avenir Next Condensed","HelveticaNeue-CondensedBold","Helvetica Neue Condensed","Arial Narrow",sans-serif}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:#e9e8e4;color:var(--ink);font:15px/1.35 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  button{font:inherit;color:inherit;cursor:pointer}
+  .num{font-variant-numeric:tabular-nums}
+  .stage{max-width:980px;margin:0 auto;padding:26px 20px 50px;display:grid;grid-template-columns:400px 1fr;gap:48px;align-items:start}
+  @media(max-width:880px){.stage{grid-template-columns:1fr;justify-items:center}}
+
+  /* side panel */
+  .side{padding-top:10px;max-width:440px}
+  .side .tag{font-size:11px;font-weight:700;letter-spacing:.1em;color:#8a5a00;background:#f7ecd2;padding:4px 8px;border-radius:4px}
+  .side h1{font:700 40px/1 var(--cond);margin:14px 0 10px}
+  .side p{color:#555;margin:0 0 12px}
+  .play{border:0;border-radius:100px;background:#111;color:#fff;font-weight:700;font-size:15px;padding:13px 22px;margin-top:8px}
+  .playnote{font-size:13px;color:#777;margin-top:10px}
+  .side h5{font-size:11px;letter-spacing:.12em;color:#777;margin:22px 0 8px}
+  .clock{display:flex;background:#dcdbd6;border-radius:100px;padding:3px}
+  .clock button{flex:1;border:0;background:none;border-radius:100px;padding:9px 0;font-size:13px;font-weight:600;color:#555}
+  .clock button.on{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .side ul{margin:0;padding-left:18px;color:#555}.side li{margin-bottom:6px}
+  .side .fine{font-size:12px;color:#777;border-top:1px solid #d6d5d0;margin-top:20px;padding-top:12px}
+
+  /* phone */
+  .phone{width:400px;max-width:100%;height:850px;background:#fff;border-radius:50px;border:10px solid #111;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+  .status{height:46px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 30px 6px;font-weight:600;font-size:15px}
+  .status span:last-child{font-size:12px;letter-spacing:.04em}
+  .screen{position:absolute;inset:46px 0 0;overflow-y:auto;display:none;padding-bottom:170px;scrollbar-width:none}
+  .screen::-webkit-scrollbar{display:none}
+  .screen.on{display:block}
+  #sGame{padding-bottom:40px}
+
+  .top{display:flex;align-items:center;gap:14px;padding:14px 18px 8px}
+  .word{font:700 30px/1 var(--cond);color:#3cb77d;letter-spacing:-.01em;flex:1;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-weight:800;letter-spacing:-.05em}
+  .pillbtn{border:1px solid #e3e3e3;background:#fff;border-radius:100px;padding:8px 14px;font-weight:600;font-size:13px;display:flex;gap:6px;align-items:center}
+  .ic{width:24px;height:24px;stroke:#111;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .bellw{position:relative}.bellw i{position:absolute;top:-7px;right:-10px;background:#3cb77d;color:#fff;font:700 10px/1 system-ui,sans-serif;padding:3px 5px;border-radius:100px;font-style:normal}
+
+  .cats{display:flex;gap:22px;padding:14px 20px 12px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+  .cats::-webkit-scrollbar{display:none}
+  .cats button{border:0;background:none;padding:0;font-size:13px;font-weight:800;letter-spacing:.11em;color:var(--soft)}
+  .cats button.on{color:var(--ink)}
+
+  /* cards */
+  .card{border-radius:30px;border:1.5px solid transparent;padding:18px;margin:0 10px 14px;
+    background:linear-gradient(165deg,#effaf5,#fff 32%) padding-box,linear-gradient(140deg,rgba(60,183,125,.6),rgba(0,0,0,.05) 28%) border-box;
+    box-shadow:0 3px 16px rgba(0,0,0,.07)}
+  .card.orange{background:linear-gradient(165deg,#fff1e6,#fff 40%) padding-box,linear-gradient(140deg,rgba(232,130,60,.6),rgba(0,0,0,.05) 28%) border-box}
+  .card.plain{background:#fff;border-color:rgba(0,0,0,.05)}
+  .card.tap{cursor:pointer}
+  .rail{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:2px}
+  .rail::-webkit-scrollbar{display:none}
+  .rail .card{flex:0 0 336px;scroll-snap-align:center;margin-right:0}
+  .rail .card:last-child{margin-right:10px}
+  .dots{display:flex;gap:6px;justify-content:center;margin:0 0 16px}
+  .dots i{width:6px;height:6px;border-radius:3px;background:#c9c9c9}.dots i.on{width:20px;background:#555}
+
+  .tile{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:#fff;font:800 11px/1 system-ui,sans-serif;flex:none}
+  .tile.ev{background:linear-gradient(140deg,#3d7bf2,#1b2f9a)}
+  .tile.gold{background:linear-gradient(140deg,#f2cd58,#b78309);color:#6b4a00}
+  .tile.silver{background:linear-gradient(140deg,#dfe3e6,#8d969d);color:#444}
+  .tile.copper{background:linear-gradient(140deg,#eba476,#a9521f);color:#5a2606}
+  .tile.game{background:linear-gradient(140deg,#ffb347,#ea5b3a)}
+  .tile svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .chead{display:flex;gap:12px;align-items:center}
+  .eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+  .eyebrow.or{color:#e8743a}.eyebrow.gr{color:var(--green)}
+  .sub{font-size:13px;color:var(--mute)}
+  .ttl{font:700 26px/1.05 var(--cond);margin:10px 0 14px;letter-spacing:-.005em}
+  .ttl.big{font-size:34px;margin:6px 0 8px}
+  .opt{display:flex;align-items:center;gap:12px;padding:7px 0}
+  .opt .nm{flex:1;font-size:16px}
+  .opt .nm u{display:block;height:2.5px;border-radius:2px;margin-top:5px;text-decoration:none}
+  .mult{border:1.5px solid #cfeee1;background:#fff;color:var(--green);font-weight:700;border-radius:100px;padding:8px 0;width:76px;font-size:15px}
+  .cfoot{display:flex;justify-content:space-between;color:var(--mute);font-size:12px;margin-top:10px}
+  .livedot{color:var(--red);font-weight:800;font-size:11px;letter-spacing:.1em}
+  .livedot::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:5px;animation:bl 1s infinite}
+  @keyframes bl{50%{opacity:.25}}
+  .promo{display:flex;gap:14px;align-items:center}
+  .promo .ttl{margin:4px 0 0;font-size:25px}
+  .promo .tile{width:58px;height:58px;border-radius:16px}.promo .tile svg{width:30px;height:30px}
+  .arrow{width:60px;height:38px;border-radius:100px;background:#f1f1f1;display:grid;place-items:center;flex:none}
+
+  /* schedule */
+  .sh{padding:6px 20px 4px}
+  .sh .ttl{margin:2px 0 4px}
+  .day{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--mute);padding:14px 22px 8px}
+  .g{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+  .g:first-child{border-top:0;padding-top:2px}.g:last-child{padding-bottom:2px}
+  .g .tm{width:62px;font-weight:700;font-size:14px}.g .tm small{display:block;font-size:11px;color:var(--mute);font-weight:500}
+  .g .nm{flex:1;font-size:16px;font-weight:600;line-height:1.2}
+  .mets{display:flex;gap:5px;margin-top:6px}
+  .mets i{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.06em;padding:3px 7px;border-radius:100px;background:#f3f3f3}
+  .mets .gold{color:#a17400}.mets .silver{color:#6d767d}.mets .copper{color:#a9521f}
+  .rem{width:36px;height:36px;border-radius:50%;border:1.5px solid #e3e3e3;background:#fff;display:grid;place-items:center;flex:none;padding:0}
+  .rem .ic{width:17px;height:17px;stroke:#999}
+  .rem.on{background:var(--ink);border-color:var(--ink)}.rem.on .ic{stroke:#fff}
+
+  /* event page */
+  .gbar{display:flex;justify-content:space-between;align-items:center;padding:10px 18px 4px}
+  .gbar button{border:0;background:none;padding:6px}
+  .gh{padding:6px 20px 0}
+  .gh p{margin:0;color:#555;font-size:14px}
+  .steps{display:flex;gap:6px;margin:16px 20px 0}
+  .steps div{flex:1;font-size:11px;color:var(--soft);font-weight:700;letter-spacing:.04em}
+  .steps div::before{content:"";display:block;height:3px;border-radius:2px;background:#e9e9e9;margin-bottom:6px}
+  .steps .done::before,.steps .now::before{background:#3cb77d}
+  .steps .now{color:var(--ink)}.steps .done{color:var(--mute)}
+  .mtabs{display:flex;gap:8px;padding:18px 20px 0}
+  .mtabs button{border:1.5px solid #e6e6e6;background:#fff;border-radius:100px;padding:7px 14px;font-weight:700;font-size:13px;color:#777}
+  .mtabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .pxb{padding:16px 20px 0}
+  .pxb b{font-size:30px;font-weight:800;letter-spacing:-.03em}
+  .pxb .chg{font-weight:700;font-size:14px;margin-left:8px}
+  .up{color:var(--green)}.dn{color:var(--red)}
+  .pxb p{margin:4px 0 0;color:var(--mute);font-size:13px}
+  .pxb svg{display:block;width:100%;height:74px;margin-top:8px}
+  .lhead,.ln{display:grid;grid-template-columns:1fr 52px 74px 74px;gap:8px;align-items:center}
+  .lhead{font-size:13px;color:var(--mute);padding:20px 20px 6px}
+  .lhead span:nth-child(n+2){text-align:center}
+  .ln{padding:11px 20px;border-top:1px solid var(--line)}
+  .ln .nm{font-size:16px}.ln .nm small{display:block;font-size:12px;color:var(--mute)}
+  .ln .pc{font-size:19px;font-weight:800;text-align:right}
+  .ln.near{background:#f4fbf8}
+  .yn{border:1.5px solid #e4e4e4;background:#fff;border-radius:100px;padding:8px 0;font-weight:700;font-size:14px;width:100%}
+  .yn.y{color:var(--green)}.yn.n{color:var(--red)}
+  .yn:disabled{color:#bbb;cursor:default}
+  .rules{margin:22px 10px 0}
+  .rules dl{margin:10px 0 0;display:grid;grid-template-columns:92px 1fr;row-gap:10px;font-size:14px}
+  .rules dt{color:var(--mute)}.rules dd{margin:0;font-weight:600}.rules dd small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+  .final{text-align:center;margin:18px 10px 0}
+  .final b{display:block;font:700 44px/1 var(--cond);margin:6px 0}
+  .final p{margin:0;color:#555;font-size:14px}
+  .nx{display:flex;align-items:center;gap:12px}
+  .nx>div:first-child{flex:1}.nx b{display:block;font-size:16px}.nx span{font-size:13px;color:var(--mute)}
+  .deb{margin:22px 10px 0}
+  .deb h6{font:700 22px/1.05 var(--cond);margin:6px 0 12px}
+  .take{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+  .take .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12px;color:#fff;flex:none}
+  .take div{flex:1;font-size:14px}.take b{display:block}.take span{color:#555}
+  .take button{border:1.5px solid #e4e4e4;background:#fff;border-radius:100px;padding:7px 12px;font-weight:700;font-size:13px;white-space:nowrap}
+  .deb small{display:block;color:var(--mute);font-size:11px;margin-top:8px}
+  .sechd{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--mute);padding:22px 22px 10px}
+
+  /* portfolio */
+  .bal{padding:8px 20px 6px}.bal b{font:700 44px/1 var(--cond)}.bal span{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+  .pos{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+  .pos:first-child{border-top:0}
+  .pos>div:not(.tile){flex:1}.pos b{display:block;font-size:15px}.pos span{font-size:12px;color:var(--mute)}
+  .pos em{font-style:normal;font-weight:700;text-align:right}.pos em small{display:block;font-weight:500;font-size:12px}
+  .empty{text-align:center;color:var(--mute);padding:30px 20px}
+  .empty b{display:block;color:var(--ink);font:700 24px/1.1 var(--cond);margin-bottom:6px}
+
+  /* dock */
+  .dock{position:absolute;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-radius:26px 26px 0 0;box-shadow:0 -4px 18px rgba(0,0,0,.06);padding:12px 14px 20px}
+  .search{display:flex;gap:10px;align-items:center;border:1.5px solid #e3e3e3;border-radius:100px;padding:11px 16px;color:var(--mute);font-size:16px}
+  .search .ic{width:20px;height:20px}
+  .tabs{display:flex;justify-content:space-around;margin-top:14px}
+  .tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--soft);font-weight:500;position:relative;width:64px;padding:0}
+  .tabs .ic{stroke:var(--soft);width:25px;height:25px}
+  .tabs .on{color:var(--ink);font-weight:700}.tabs .on .ic{stroke:var(--ink)}
+  .tabs .amt{font-weight:700;font-size:19px;line-height:25px;height:25px}
+  .tabs .rd{position:absolute;top:-2px;right:17px;width:8px;height:8px;border-radius:50%;background:var(--red);display:none}
+  .tabs .rd.on{display:block}
+
+  /* ticket */
+  .scrim{position:absolute;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;padding:20px 20px 26px;transform:translateY(105%);transition:transform .26s cubic-bezier(.2,.8,.2,1);z-index:6}
+  .open .scrim{opacity:1;pointer-events:auto}.open .sheet{transform:none}
+  .sheet .bs{display:flex;gap:16px;font-size:13px;font-weight:800;letter-spacing:.1em;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+  .sheet .bs span:last-child{color:var(--soft)}
+  .sheet h4{font:700 24px/1.05 var(--cond);margin:0}
+  .side2{display:inline-flex;background:#f1f1f1;border-radius:100px;margin:14px 0 4px}
+  .side2 button{border:0;background:none;border-radius:100px;padding:9px 18px;font-weight:800;font-size:13px;letter-spacing:.06em}
+  .side2 .on.y{background:var(--greenbtn);color:#fff}.side2 .on.n{background:var(--red);color:#fff}
+  .fld{display:flex;align-items:center;border:1.5px solid #e3e3e3;border-radius:10px;padding:12px 14px;margin:10px 0 12px}
+  .fld label{flex:1;color:#555}.fld input{border:0;outline:0;font:inherit;font-size:22px;font-weight:700;text-align:right;width:130px}
+  .kv{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0}.kv span{color:var(--mute)}
+  .kv .pay{font:700 30px/1 var(--cond)}
+  .cta{width:100%;border:0;border-radius:100px;background:var(--greenbtn);color:#fff;font-weight:700;font-size:16px;padding:15px;margin-top:14px}
+  .cta:disabled{opacity:.4}
+  .simnote{text-align:center;font-size:11px;color:var(--mute);margin-top:8px}
+  .toast{position:absolute;left:16px;right:16px;bottom:150px;background:#111;color:#fff;border-radius:14px;padding:12px 14px;font-size:13px;font-weight:500;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:7}
+  .toast.show{opacity:1;transform:none}
+
+  /* game-day pieces */
+  .vs{display:flex;align-items:center;gap:10px;margin:14px 0 10px}
+  .vs span{font:700 15px/1 var(--cond);color:var(--soft);letter-spacing:.06em}
+  .sd{flex:1;border:1.5px solid #e4e4e4;background:#fff;border-radius:18px;padding:12px 0 11px;text-align:center}
+  .sd small{display:block;font-size:12px;font-weight:800;letter-spacing:.12em}
+  .sd b{display:block;font:700 28px/1 var(--cond);margin-top:4px}
+  .sd.a{border-color:#cfeee1}.sd.a small,.sd.a b{color:var(--green)}
+  .sd.b{border-color:#f6d5d2}.sd.b small,.sd.b b{color:var(--red)}
+  .sd.won{background:var(--ink);border-color:var(--ink)}.sd.won small,.sd.won b{color:#fff}
+  .sd.lost{opacity:.35}
+  .crowd{height:6px;border-radius:3px;background:#f3b8b3;overflow:hidden}
+  .crowd i{display:block;height:100%;background:#5fcfa4;border-right:2px solid #fff}
+  .crowdl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:5px}
+  .kick{margin:2px 0 4px}
+  .kick small{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--mute);display:block}
+  .kick .cd{font:700 20px/1 var(--cond);color:var(--mute);margin-top:4px}
+  .kick .cd b{font-size:44px;color:var(--ink);margin-left:6px}.kick .cd b:first-child{margin-left:0}
+  .kick.live b,.kick.fin b{display:block;font:700 26px/1.05 var(--cond);margin:6px 0 4px}
+  .kick.live span:last-child,.kick.fin span{font-size:13px;color:var(--mute)}
+  .card.gm .ttl.big{margin:10px 0 10px}
+  .cfoot{align-items:center}
+  .hero{margin:16px 10px 0;border-radius:30px;padding:18px;border:1.5px solid transparent;box-shadow:0 3px 16px rgba(0,0,0,.07);
+    background:linear-gradient(165deg,#fff1e6,#fff 38%) padding-box,linear-gradient(140deg,rgba(232,130,60,.6),rgba(0,0,0,.05) 28%) border-box}
+  .hint{font-size:12px;color:var(--mute);margin-top:10px}
+  .rclock{font:700 30px/1 var(--cond);background:#111;color:#fff;border-radius:10px;padding:7px 10px;min-width:74px;text-align:center}
+  .rclock.hot{background:var(--red)}
+  .score{display:flex;align-items:baseline;gap:10px;margin:8px 0 12px}
+  .score b{font:700 46px/1 var(--cond)}.score span{font-weight:700;font-size:16px}
+  .tug{position:relative;height:10px;border-radius:5px;background:#f0f0f0}
+  .tug i{position:absolute;top:0;height:100%;border-radius:5px;transition:all .6s}
+  .tug i.g{background:#5fcfa4}.tug i.r{background:#ef8f88}
+  .tug u{position:absolute;left:50%;top:-5px;width:2px;height:20px;background:#111}
+  .tug em{position:absolute;top:-4px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #111;transform:translateX(-50%);transition:left .6s}
+  .tugl{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:9px}
+  .form{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:12px;color:var(--mute)}
+  .form span{flex:1}
+  .form i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:10px}
+  .form i.u{background:#e3f6ee;color:var(--green)}.form i.d{background:#fbe6e4;color:var(--red)}
+  .nextr{text-align:center;font-weight:700;font-size:13px;padding:5px 0 6px}
+  .day b{color:#e8743a}
+  .vsmini{display:block;font-size:12px;font-weight:500;color:var(--mute);margin-top:2px}
+  .bigr{margin:22px 10px 0}.bigr b{display:block;font-size:16px;margin-top:2px}.bigr span{font-size:13px;color:var(--mute)}
+  .cfoot .mets{margin-top:0}
+  .card.dark{background:#111;border-color:#111;color:#fff}
+  .card.dark .sub,.card.dark .cfoot,.card.dark .kick span{color:#9a9a9a}
+  .card.dark .sd{background:#1c1c1c;border-color:#2a2a2a}.card.dark .sd.won{background:#fff}.card.dark .sd.won small,.card.dark .sd.won b{color:#111}
+  .card.dark .mets i{background:#222}
+  .moves{display:flex;gap:14px;margin:8px 0 8px}
+  .moves span{font:700 22px/1 var(--cond);white-space:nowrap}.moves i{display:block;font:600 11px/1.4 system-ui,sans-serif;font-style:normal;color:var(--mute);letter-spacing:.04em}
+  .kick.soon .cd b{font-size:64px;color:var(--red)}
+  .stake{font-size:13px;font-weight:600;background:#fff6ee;color:#9a4a12;border-radius:10px;padding:8px 10px;margin-top:10px}
+  .read{padding:10px 0;border-top:1px solid var(--line)}.read b{display:block;font-size:15px;line-height:1.25}.read span{font-size:12px;color:var(--mute)}
+  .sidebtn{width:100%;border:0;border-radius:100px;padding:12px;font-weight:700;font-size:15px;color:#fff;margin-top:8px}
+  .sidebtn.a{background:var(--greenbtn)}.sidebtn.b{background:var(--red)}
+  .rail{align-items:flex-start}
+  .rclock.sm{font-size:20px;padding:9px 10px;min-width:0}
+  .opt .nm small{display:block;font-size:12px;color:var(--mute);margin-top:1px}
+  .mult.won{background:var(--ink);border-color:var(--ink);color:#fff}.mult.lost{color:#bbb;border-color:#e6e6e6}
+  .card.dark .mult{background:#1c1c1c;border-color:#333}.card.dark .mult.won{background:#fff;color:#111}.card.dark .opt .nm{color:#fff}
+  .card.gm .ttl{margin:12px 0 8px;font-size:28px}
+  .q2{font-size:14px;color:#555;margin:-4px 0 8px}
+  .learn{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+  .learn p{margin:6px 0 0;font-size:14px;color:#444;line-height:1.35}
+  .learn p.last{font-weight:600;color:#9a4a12}
+  .learn span{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px;margin-top:10px}
+  .learn span .ic{width:16px;height:16px}
+  .fastn{display:none;background:#fff4e8;color:#9a4a12;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600;line-height:1.3;margin:10px 0 0}
+  .ghd{display:flex;justify-content:space-between;align-items:center;padding:4px 2px 12px;border-bottom:1px solid var(--line);margin-bottom:4px}
+  .ghd b{display:block;font:700 20px/1.1 var(--cond)}.ghd span{font-size:12px;color:var(--mute)}
+  .ghd em{font-style:normal;font-weight:700;text-align:right;color:var(--green)}.ghd small{display:block;font-size:11px;font-weight:500;color:var(--mute)}
+  .concept{font-size:11px;color:var(--soft);text-align:center;padding:18px 30px 0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></symbol>
+  <symbol id="i-fwd" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-explore" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/></symbol>
+  <symbol id="i-invest" viewBox="0 0 24 24"><path d="M4 4v16h16M7 15l4-4 3 3 5-6M15 8h4v4"/></symbol>
+  <symbol id="i-social" viewBox="0 0 24 24"><circle cx="6" cy="8" r="2"/><circle cx="12" cy="7" r="2.3"/><circle cx="18" cy="8" r="2"/><path d="M2.5 17c0-2.5 1.5-4 3.5-4M21.5 17c0-2.5-1.5-4-3.5-4M7.5 18c0-3 2-5 4.5-5s4.5 2 4.5 5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9"/></symbol>
+</svg>
+
+<div class="stage">
+  <div class="phone" id="phone">
+    <div class="status"><span>9:41</span><span>5G ▮▮▮</span></div>
+
+    <div class="screen on" id="sExplore"></div>
+    <div class="screen" id="sLive"></div>
+    <div class="screen" id="sPortfolio"></div>
+    <div class="screen" id="sGame"></div>
+
+    <div class="dock" id="dock">
+      <div class="search" id="search"><svg class="ic"><use href="#i-search"/></svg>Search markets</div>
+      <div class="tabs" id="tabs">
+        <button data-t="Explore" class="on"><svg class="ic"><use href="#i-explore"/></svg>Explore</button>
+        <button data-t="Live"><i class="rd" id="rd"></i><svg class="ic"><use href="#i-live"/></svg>Live</button>
+        <button data-t="Portfolio"><span class="amt num" id="amtTab">$250</span>Portfolio</button>
+        <button data-t="Invest"><svg class="ic"><use href="#i-invest"/></svg>Invest</button>
+        <button data-t="Social"><svg class="ic"><use href="#i-social"/></svg>Social</button>
+      </div>
+    </div>
+
+    <div class="scrim" id="scrim"></div>
+    <div class="sheet" id="sheet">
+      <div class="bs"><span>BUY</span><span>SELL</span></div>
+      <div class="chead"><div class="tile" id="tTile"></div><div><div class="sub" id="tEv"></div><h4 id="tTitle"></h4></div></div>
+      <div class="side2" id="side2"><button data-s="yes" class="y"></button><button data-s="no" class="n"></button></div>
+      <div class="fld"><label for="amt">Dollars</label><input id="amt" class="num" inputmode="decimal" value="25"></div>
+      <div class="kv"><span>Odds</span><b class="num" id="tOdds"></b></div>
+      <div class="kv"><span>Decided</span><b id="tWhen"></b></div>
+      <div class="kv"><span>Payout if right</span><b class="pay num" id="tPay"></b></div>
+      <div class="kv" id="tProtRow"><span>Price protection</span><b class="num" id="tProt"></b></div>
+      <div class="kv" id="tGameRow"><span>In this game so far</span><b class="num" id="tGame"></b></div>
+      <div class="fastn" id="tFast"></div>
+      <button class="cta" id="place">Buy</button>
+      <div class="simnote">Simulated. No real order is placed.</div>
+    </div>
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <div class="side">
+    <span class="tag">UNOFFICIAL CONCEPT</span>
+    <div class="sec">1 · Product</div>
+    <h1>Game Day for commodities</h1>
+    <p>I trade on Kalshi myself, mostly sports, and so do most of your users. From what I read, about 80% of volume goes to sports.</p>
+    <p>I believe that is first because people trade to enhance the experience of watching. They know the teams and the athletes, they already want to pick a side, and it is something they understand. Big games also have a long build-up. That creates emotion, makes the game feel like an experience, and prompts people to put money on it to be more invested.</p>
+    <p>I saw the other side of it firsthand. My girlfriend and I both took Alcaraz in a tennis match on Kalshi and won. I kept my money. She had no sports left to trade, so she went straight to commodities and bet on gold with no idea what she was doing. She lost, and swore she would only ever trade sports from then on.</p>
+    <p>That is missing from the commodity side. I noticed you added the 15-minute time frame for commodity markets, which I think is genius. It added real excitement: a clock, a quick result, a reason to watch. But I think there is more to be done. A 15-minute market has no build-up and no story, and one feels the same as the next. Game Day is aimed at that next step: capturing the excitement of game day for commodity trades. It copies the build-up of a big game on purpose, because I think that build-up is what gets a sports fan excited before kickoff, and the same psychology can work here.</p>
+    <p>On the days that can move a commodity's price the most, such as a Fed rate decision or the US PPI inflation report, we mark the listing as a Game Day and put a short explanation and both sides of the argument directly below it, on For You and on Commodities.</p>
+    <button class="play" id="play">▶ Play US PPI day</button>
+    <p class="playnote">Press it and watch the US PPI card on the phone: it jumps to Tuesday morning, counts down to the 8:30 report, and shows gold moving when the number lands. Everything in the phone is clickable.</p>
+    <p class="fine">Event names, settlement times and rule wording are from Kalshi's public API (demo environment), Dec 10, 2026. Every price, line, chart, balance and order is simulated. Independent project, not affiliated with or endorsed by Kalshi.</p>
+  </div>
+</div>
+
+<style>
+  .dist{max-width:980px;margin:0 auto;padding:10px 20px 70px}
+  .why{padding-bottom:34px}
+  .w3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:880px){.w3{grid-template-columns:1fr}}
+  .w3>div{background:#fff;border-radius:18px;padding:18px}
+  .w3 small{font-size:11px;font-weight:800;letter-spacing:.12em;color:#0aab76}
+  .w3 h3{font:700 25px/1.05 var(--cond);margin:6px 0 10px}
+  .w3 p{font-size:14px;color:#444;margin:0 0 10px}.w3 p b{color:#111}
+  .why .src{font-size:12px;color:#777;max-width:none;margin:12px 2px 0}
+  .dgrid ul{margin:8px 0 10px;padding-left:16px;font-size:13px;color:#555}.dgrid li{margin:3px 0}.dgrid a{color:#0a8f63;font-weight:600}
+  .proof{padding-bottom:30px}.proof a,.rail2 a{color:#0a8f63;font-weight:600}
+  .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 12px}
+  @media(max-width:880px){.pgrid{grid-template-columns:1fr 1fr}}
+  .pgrid>div{background:#fff;border-radius:18px;padding:18px}
+  .pgrid i{display:block;font:800 46px/1 var(--cond);font-style:normal;color:#0aab76}
+  .pgrid b{display:block;font-size:15px;margin:8px 0 6px;line-height:1.25}
+  .pgrid span{font-size:13px;color:#666;line-height:1.35}
+  .pgrid .gap{background:#111}.pgrid .gap i{color:#ff6b5e}.pgrid .gap b{color:#fff}.pgrid .gap span{color:#bbb}
+  .dist h2{font:700 34px/1 var(--cond);margin:0 0 8px}
+  /* page skin (outside the phone) */
+  body{background:radial-gradient(1100px 520px at 12% -8%,#dff5ea 0,rgba(223,245,234,0) 70%),radial-gradient(900px 480px at 100% 0,#eef7f2 0,rgba(238,247,242,0) 70%),#fbfbf9}
+  .sec{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#111;margin:16px 0 8px}
+  .sec:before{content:"";display:inline-block;width:22px;height:3px;border-radius:2px;background:#0aab76;vertical-align:middle;margin-right:8px}
+  .side .tag{background:#111;color:#fff;border-radius:100px;padding:5px 11px}
+  .side h1{font-size:48px;color:#078f62;letter-spacing:-.01em;margin:4px 0 14px}
+  .side p,.dist>p{color:#111}.side p{font-size:15.5px;line-height:1.45}
+  .side .playnote,.side .fine{color:#555}
+  .play{background:#0aab76;font-size:16px;padding:15px 26px;box-shadow:0 6px 18px rgba(10,171,118,.28)}
+  .dist{border-top:1px solid #e6e8e3;padding-top:34px;margin-top:6px}
+  .dist h2{font-size:40px;color:#078f62;margin-bottom:10px}
+  .pgrid>div,.dgrid>div,.rail2>div{border:1px solid #e6e8e3;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+  .pgrid span,.dgrid span,.rail2 div,.dgrid ul{color:#222}
+  .pgrid .gap{border-color:#111}.pgrid .gap span{color:#ddd}
+  .dgrid small{color:#078f62}.dgrid b,.pgrid b,.rail2 b{color:#111}
+  .dgrid em{background:#eef7f2;color:#111}
+  .dist .fine{color:#555}
+  .dist>p{color:#555;max-width:640px;margin:0 0 22px}
+  .dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media(max-width:880px){.dgrid{grid-template-columns:1fr 1fr}}
+  .dgrid div{background:#fff;border-radius:18px;padding:16px}
+  .dgrid small{font-size:11px;font-weight:800;letter-spacing:.12em;color:#e8743a}
+  .dgrid b{display:block;font:700 21px/1.1 var(--cond);margin:6px 0 6px}
+  .dgrid span{font-size:13px;color:#555;display:block}
+  .dgrid em{display:block;font-style:normal;font-size:13px;background:#f5f4f0;border-radius:10px;padding:9px 10px;margin-top:10px;color:#333}
+  .rail2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  @media(max-width:880px){.rail2{grid-template-columns:1fr}}
+  .rail2 div{background:#fff;border-radius:18px;padding:16px;font-size:14px;color:#555}
+  .rail2 b{display:block;color:#111;margin-bottom:4px}
+</style>
+<div class="dist proof">
+  <div class="sec">2 · Evidence</div>
+  <h2>The demand is already there</h2>
+  <p>People already trade the event, and they already trade gold. Almost nobody trades the market that connects the two.</p>
+  <div class="pgrid">
+    <div><i>~100M</i><b>traded on one Fed decision</b><span>Kalshi's Fed market peaked near 100 million in volume for a single meeting, per a <a href="https://www.federalreserve.gov/econres/feds/files/2026010pap.pdf" target="_blank" rel="noopener">Federal Reserve paper</a>.</span></div>
+    <div><i>$400M</i><b>in commodities in seven months</b><span>Kalshi's commodity markets passed $400 million in cumulative volume. <a href="https://www.fow.com/insights/kalshi-commodities-trading-volume-reaches-400m-in-seven-months" target="_blank" rel="noopener">FOW, September 2026</a>.</span></div>
+    <div><i>542M</i><b>15-minute gold contracts in one month</b><span>September 2026, ahead of 318 million for the Ether markets. <a href="https://en.cryptonomist.ch/2026/10/07/kalshi-gold-markets-volume/" target="_blank" rel="noopener">Cryptonomist, October 2026</a>.</span></div>
+    <div class="gap"><i>&lt;300</i><b>contracts on the busiest "gold after the event" market</b><span>My snapshot of Kalshi's public API on Dec 10, 2026, across 24 open markets. This is the gap Game Day fills.</span></div>
+  </div>
+  <div class="rail2">
+    <div><b>These days really do move gold</b>Gold rose in the first half hour after 8 of 11 CPI reports this year (<a href="https://www.fxstreet.com/analysis/golds-cpi-day-rallies-rarely-lasted-this-year-202612082039" target="_blank" rel="noopener">FXStreet, December 2026</a>). In 2022, gold swung 2% or more around all 7 Fed announcements, against a typical 1.5% (<a href="https://www.bullionvault.com/gold-news/gold-trading-price-013120234" target="_blank" rel="noopener">BullionVault</a>).</div>
+    <div><b>Retail traders already show up for them</b>Fed and CPI days are among the most popular days for same-day options (<a href="https://www.tastylive.com/news-insights/how-to-trade-macro-announcement-days" target="_blank" rel="noopener">tastylive</a>), a product where retail is about 50 to 60% of trading (<a href="https://www.cboe.com/insights/posts/0-dt-es-decoded-positioning-trends-and-market-impact" target="_blank" rel="noopener">Cboe</a>).</div>
+    <div><b>Big games are how sportsbooks grow</b>FanDuel calls the Super Bowl its biggest single event for new customers. Tipico saw a 400% surge in sign-ups on game day in 2021 (<a href="https://komonews.com/news/nation-world/sportbooks-say-pre-super-bowl-push-for-new-customers-scored-1" target="_blank" rel="noopener">AP via KOMO</a>).</div>
+    <div><b>What this does not prove</b>That sports traders will cross over. My reasoning is that the build-up to a big game is what gets a fan excited, and Game Day copies that build-up. Whether it carries over is the bet, and one Game Day with a control group would test it.</div>
+  </div>
+</div>
+<div class="dist">
+  <div class="sec">3 · Distribution</div>
+  <h2>How it gets in front of people</h2>
+  <p>A big game has a build-up. This is the build-up for a Game Day. The economist clips made here become "the case for each side" under the listing in the app. Start with one event, measure it against the commodities average, then repeat.</p>
+  <div class="dgrid">
+    <div><small>1 · UGC CREATORS</small><b>Lead with the date</b><span>Short videos open on the date so it sticks, explain the event in one sentence, and end on the Game Day listing. The format already works on YouTube for Fed days:</span>
+      <ul><li><a href="https://www.youtube.com/watch?v=BuMDIYZQ5xc" target="_blank" rel="noopener">"Watch BEFORE tomorrow. THIS will change everything. Fed meeting"</a> (Moneyvest)</li><li><a href="https://www.youtube.com/watch?v=fwGnMhlAONk" target="_blank" rel="noopener">"(URGENT) Next Fed meeting announced"</a> (Ricky Gutierrez)</li><li><a href="https://www.youtube.com/watch?v=GHQXPdCoZBA" target="_blank" rel="noopener">"The Fed&#39;s next move will change everything"</a> (Invest with Doc)</li></ul>
+      <em>Ours keeps the date hook and drops the hype: "December 15th at 8:30 AM could move gold more than any other day this month. Here's why."</em></div>
+    <div><small>2 · ECONOMIST ACCOUNTS</small><b>People who can explain it</b><span>Economics creators post their call and the reason for it. Accounts I would ask first:</span>
+      <ul><li><a href="https://www.youtube.com/@KylaScanlon" target="_blank" rel="noopener">Kyla Scanlon</a>, economy explainers for a young audience</li><li><a href="https://www.youtube.com/@JacobAClifford" target="_blank" rel="noopener">Jacob Clifford</a>, teaches economics basics</li><li><a href="https://www.youtube.com/@econchrisclarke" target="_blank" rel="noopener">Chris Clarke</a>, economics professor on short video</li><li><a href="https://www.youtube.com/@JosephPolitano" target="_blank" rel="noopener">Joseph Politano</a>, inflation and Fed data</li><li><a href="https://www.youtube.com/@MoneyMacro" target="_blank" rel="noopener">Money &amp; Macro</a>, an economist on central banks</li><li><a href="https://www.youtube.com/@PBoyle" target="_blank" rel="noopener">Patrick Boyle</a>, markets and finance</li><li><a href="https://www.youtube.com/@PeterSchiff" target="_blank" rel="noopener">Peter Schiff</a>, long-time gold bull</li></ul></div>
+    <div><small>3 · THE DEBATE</small><b>One expert per side</b><span>Before each Game Day, two of those creators take opposite sides of one question on a 20-minute recorded call, with a host and a clock.</span>
+      <em>Example pairing for a Fed day: a gold bull like Peter Schiff takes "gold goes up", a macro explainer takes "gold goes down".</em></div>
+    <div><small>4 · CLIPPING</small><b>Clip it and blast it</b><span>Post the debate as a paid clipping campaign. Clippers cut it into short clips, one side per clip, post them on TikTok, Reels, Shorts and X, and get paid per view. Going rates are about $1 per 1,000 views, so a million views costs roughly $1,000.</span>
+      <em>Every clip ends on the same card: the date, the two sides, "Pick a side on Kalshi."</em></div>
+  </div>
+  <p class="fine" style="max-width:none;margin-top:12px">The linked videos and accounts are real and public. They are examples only: nobody has been contacted, and none of them is affiliated with this concept or with Kalshi. Clipping rate is from public clipping-marketplace write-ups, November 2026.</p>
+
+</div>
+<script>
+// Schedule: names, settle times and offsets come from Kalshi's "after economic events" series for gold, silver and copper
+// (public API, demo environment, 2026-12-10). `rep` is set only where the market states its offset from the report.
+// `num` marks events where Kalshi also lists a market on the number itself (US PPI MoM, US retail sales MoM). Its line and odds are SIMULATED.
+const GAMES = [
+ {id:'cn', at:'2026-12-14T21:00', day:'Mon, Dec 14', short:'Mon', kind:'Economic report', name:'China industrial output', rep:'9:00 PM', settle:'9:30 PM', gap:'30 minutes after the report', mk:['copper'],
+  what:"How much China's factories produced last month. China buys more copper than any other country."},
+ {id:'ppi', at:'2026-12-15T08:30', day:'Tue, Dec 15', short:'Tue', kind:'Economic report', name:'US PPI', rep:'8:30 AM', settle:'9:30 AM', gap:'1 hour after the report', mk:['gold','silver','copper'],
+  num:{a:'Hot', b:'Cold', la:'Inflation above 0.2%', lb:'0.2% or below', line:'above 0.2% for the month', pa:.54, result:'PPI came in at +0.4%', win:'a'}, q:'Gold after US PPI', q2:'Where will gold be one hour after the inflation report?',
+  cases:{a:['Why wholesale prices could come in high','What a hot number would mean for the Fed'], b:['Why wholesale prices could cool off','What a cold number would mean for gold']},
+  why:'PPI shows how fast prices are rising for US businesses. Traders expect about +0.2% this month. If the real number comes in higher or lower than that, gold can move within minutes.',
+  what:'What US businesses paid for goods last month. A hot number means inflation is running faster than expected, and metals react within minutes.'},
+ {id:'ukcpi', at:'2026-12-16T02:00', day:'Wed, Dec 16', short:'Wed', kind:'Economic report', name:'UK CPI', rep:'2:00 AM', settle:'2:30 AM', gap:'30 minutes after the report', mk:['gold'], what:'UK consumer inflation for last month.'},
+ {id:'retail', at:'2026-12-16T08:30', day:'Wed, Dec 16', short:'Wed', kind:'Economic report', name:'US retail sales', rep:'8:30 AM', settle:'9:30 AM', gap:'1 hour after the report', mk:['gold','silver','copper'],
+  num:{a:'Strong', b:'Weak', la:'Sales above 0.3%', lb:'0.3% or below', line:'above 0.3% for the month', pa:.47, result:'+0.1%', win:'b'},
+  what:'How much Americans spent in stores and online last month.'},
+ {id:'ip', at:'2026-12-16T09:15', day:'Wed, Dec 16', short:'Wed', kind:'Economic report', name:'US industrial production', rep:'9:15 AM', settle:'9:45 AM', gap:'30 minutes after the report', mk:['silver'],
+  what:'Output from US factories, mines and utilities.'},
+ {id:'boe', at:'2026-12-17T08:00', day:'Thu, Dec 17', short:'Thu', kind:'Rate decision', name:'Bank of England decision', rep:null, settle:'8:00 AM', gap:'after the decision', mk:['gold','silver','copper'], what:'The UK central bank sets its interest rate.'},
+ {id:'housing', at:'2026-12-17T08:30', day:'Thu, Dec 17', short:'Thu', kind:'Economic report', name:'US housing starts', rep:'8:30 AM', settle:'9:00 AM', gap:'30 minutes after the report', mk:['copper'],
+  what:'How many new homes started construction. Homes use a lot of copper wire and pipe.'},
+ {id:'ecb', at:'2026-12-17T09:30', day:'Thu, Dec 17', short:'Thu', kind:'Rate decision', name:'ECB decision', rep:null, settle:'9:30 AM', gap:'after the decision', mk:['gold','silver','copper'], what:'The euro area central bank sets its interest rate.'},
+ {id:'boj', at:'2026-12-18T03:00', day:'Fri, Dec 18', short:'Fri', kind:'Rate decision', name:'Bank of Japan decision', rep:null, settle:'3:00 AM', gap:'after the decision', mk:['gold','silver','copper'], what:"Japan's central bank sets its interest rate."},
+ {id:'pce', at:'2026-12-23T08:30', day:'Wed, Dec 23', short:'Dec 23', kind:'Economic report', name:'US PCE inflation + GDP', rep:'8:30 AM', settle:'9:30 AM', gap:'1 hour after the report', mk:['gold','silver','copper'],
+  what:'The inflation measure the Fed watches most, plus how fast the US economy grew.'},
+ // The marquee game. Date is the Fed's published January 2027 meeting. Kalshi lists metals event markets about two weeks ahead,
+ // so this one is shown the way it would appear. Sides, odds, lines and the result are SIMULATED.
+ {id:'fed', at:'2027-01-27T14:00', day:'Wed, Jan 27', short:'Jan 27', kind:'Fed decision', name:'Fed rate decision', rep:'2:00 PM', settle:'3:00 PM', gap:'1 hour after the decision', mk:['gold','silver','copper'],
+  num:{a:'Hike', b:'Hold', la:'The Fed raises rates', lb:'The Fed leaves rates alone', line:'the Fed raises its interest rate', pa:.46, result:'The Fed raised rates', win:'a'}, q:'Gold after the Fed decision', q2:'Where will gold be one hour after the Fed decides?',
+  why:'The Fed sets US interest rates. Higher rates usually hit gold, because gold pays no interest.', big:true, wide:2, off:[-4,-3,-2,-1,0,1],
+  stake:'Last decision, December: the Fed raised rates and gold fell 2.5%.',
+  cases:{a:['Inflation is still running above the 2% target','The Fed said in December that more hikes are coming'], b:['Hiring has been slowing','Higher rates are already weighing on borrowing']},
+  what:'The Federal Reserve sets US interest rates. Higher rates usually hit gold, because gold pays no interest.'},
+];
+const MOVE = {gold:-38, silver:-.7, copper:-.05};   // SIMULATED reaction to the decision
+// SIMULATED reference prices and line spacing. Not market data.
+const MK = {
+  gold:{name:'Gold', code:'GLD', unit:'per troy ounce', src:'Pyth – Gold', spot:3682, step:25, sd:38, d:0, bias:.45},
+  silver:{name:'Silver', code:'SLV', unit:'per troy ounce', src:'Pyth – Silver', spot:43.10, step:.5, sd:.9, d:2, bias:.6},
+  copper:{name:'Copper', code:'CPR', unit:'per pound', src:'Pyth – Copper', spot:5.49, step:.05, sd:.09, d:2, bias:-.35},
+};
+const NOW = new Date('2026-12-10T14:00');   // fixed "now" so the demo always reads the same
+const $ = id => document.getElementById(id);
+const usd = (n,d=2) => '$' + n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const cents = p => Math.round(p*100) + '¢';
+const mult = p => (1/p).toFixed(2) + 'x';
+const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+const ic = (n,c='ic') => `<svg class="${c}"><use href="#i-${n}"/></svg>`;
+const game = id => GAMES.find(g=>g.id===id);
+const ask = q => clamp(q+.01,.02,.99);
+
+// ---- state
+let clock='week', kleft=120, dropT=0, tab='Explore', cat='FOR YOU', cur=null, mkt='gold';
+let balance=250; const positions=[], reminders=new Set();
+const paths = {gold:[MK.gold.spot], silver:[MK.silver.spot], copper:[MK.copper.spot]};
+const FEAT='ppi';   // the game the Play button runs. It is the same one shown on the home card.
+const stateOf = g => g.id===FEAT ? (clock==='week'?'pre':clock) : 'pre';
+const px = (m,g) => stateOf(g)==='pre' ? MK[m].spot : paths[m][paths[m].length-1];
+// SIMULATED chance of finishing above a line. Less time left means less room to move.
+function prob(m,line,g){ const s=stateOf(g), sd=MK[m].sd*(s==='pre'?(g.wide||1):s==='live'?.35:.0001); return clamp(1/(1+Math.exp(-(px(m,g)-line)/(sd*.55))),.01,.99); }
+const linesOf = (m,g) => { const k=MK[m], st=k.step*(g.wide||1), base=Math.round(k.spot/st)*st; return (g.off||[-2,-1,0,1,2,3]).map(i=>+(base+i*st).toFixed(2)); };
+const plus15 = t => { const [h,mm]=t.split(' ')[0].split(':').map(Number), x=h*60+mm+15; return `${Math.floor(x/60)}:${String(x%60).padStart(2,'0')}`; };
+function simFinal(m){ const k=MK[m], p=[k.spot]; for(let i=1;i<=6;i++) p.push(k.spot+MOVE[m]*i/6); for(let i=7;i<40;i++) p.push(p[i-1]+(Math.sin(i*1.7+k.d)+Math.cos(i*.6))*k.sd*.03); return p; }
+function dropStep(){ for(const m in MK){ const k=MK[m], p=paths[m]; p.push(p[p.length-1]+(dropT<6?MOVE[m]/6*(.7+Math.random()*.6):(Math.random()-.5)*k.sd*.1)); if(p.length>40) p.shift(); } dropT++; }
+function kick(g){ const ms=new Date(g.at)-NOW, d=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5), m=Math.floor(ms%36e5/6e4); return {d,h,m}; }
+
+// ---- the 15-minute gold round (SIMULATED, runs at 15x speed so a round takes one minute)
+const R = {n:58, left:662, start:3682.62, px:3684.02, hist:['u','u','d','u','d','u'], phase:'live', hold:0, last:null, crowd:.61};
+const rClose = (n=R.n) => { const x=14*60+15+(n-58)*15, h=Math.floor(x/60)%24; return `${h%12||12}:${String(x%60).padStart(2,'0')} ${h<12?'AM':'PM'}`; };
+const rClock = () => `${Math.floor(R.left/60)}:${String(R.left%60).padStart(2,'0')}`;
+const rUp = () => R.phase==='final' ? (R.last==='u'?.99:.01) : clamp(1/(1+Math.exp(-(R.px-R.start)/(.35+Math.sqrt(R.left/900)*1.6))),.03,.97);
+function roundTick(){
+  if(R.phase==='final'){ if(--R.hold<=0){ R.phase='live'; R.n++; R.start=R.px; R.left=900; R.crowd=.45+Math.random()*.2; } return; }
+  R.left-=15; R.px+= (Math.random()-.48)*.9;
+  if(R.left<=0){ R.left=0; R.phase='final'; R.hold=4; R.last = R.px>=R.start?'u':'d'; R.hist.push(R.last); R.hist=R.hist.slice(-6);
+    for(const p of positions) if(p.key==='round'&&!p.done){ p.done=true; p.won=(p.side==='up')===(R.last==='u'); if(p.won) balance+=p.n; }
+    toast(`Final: gold finished ${R.last==='u'?'up':'down'}.`); }
+}
+function tick(){
+  roundTick();
+  if(clock==='live'){ dropStep(); if(dropT>30){ setClock('final'); toast('9:30 AM. Final.'); return; } }
+  if(clock==='pre'){ kleft-=6; if(kleft<=0){ setClock('live'); toast('8:30 AM. PPI came in hot.'); return; } }
+  render(true);
+}
+function setClock(s){
+  clock=s;
+  for(const m in MK) paths[m] = s==='final' ? simFinal(m) : [MK[m].spot];
+  dropT=0; if(s==='pre') kleft=120;
+  const g=game(FEAT);
+  for(const p of positions){ if(p.done) continue;
+    if(p.key==='num' && p.gid===FEAT && (s==='live'||s==='final')){ p.done=true; p.won=p.side===g.num.win; if(p.won) balance+=p.n; }
+    if(p.key==='line' && p.gid===FEAT && s==='final'){ p.done=true; p.won=(px(p.m,g)>p.line)===(p.side==='yes'); if(p.won) balance+=p.n; } }
+  $('play').textContent = s==='week' ? '▶ Play US PPI day' : '↺ Back to today';
+  $('rd').classList.toggle('on', s==='live'); render();
+}
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove('show'),2600); }
+
+// ---- shared pieces
+const mets = mk => `<div class="mets">${mk.map(m=>`<i class="${m}">${MK[m].name.toUpperCase()}</i>`).join('')}</div>`;
+const remBtn = id => `<button class="rem ${reminders.has(id)?'on':''}" data-rem="${id}" aria-label="Remind me">${ic('bell')}</button>`;
+const when = g => `${g.day} · ${g.rep?g.rep:g.settle} ET`;
+const crowd = (pa,a,b) => `<div class="crowd"><i style="width:${Math.round(pa*100)}%"></i></div><div class="crowdl"><span>${Math.round(pa*100)}% on ${a}</span><span>${Math.round((1-pa)*100)}% on ${b}</span></div>`;
+function versus(g, live){   // the two sides of the number
+  const n=g.num, s=stateOf(g), over=s!=='pre';
+  const side=(k,lab,p)=>`<button class="sd ${k} ${over?(n.win===k?'won':'lost'):''}" ${live&&!over?`data-num="${k}"`:''}><small>${lab.toUpperCase()}</small><b class="num">${over?(n.win===k?'WON':'–'):mult(ask(p))}</b></button>`;
+  return `<div class="vs">${side('a',n.a,n.pa)}<span>vs</span>${side('b',n.b,1-n.pa)}</div>${over?'':crowd(n.pa,n.a,n.b)}`;
+}
+function banner(g){        // countdown, live, or final strip
+  const s=stateOf(g), k=kick(g), n=g.num;
+  const moves = `<div class="moves num">${g.mk.map(m=>{const c=px(m,g)-MK[m].spot;return `<span class="${c>=0?'up':'dn'}"><i>${MK[m].name}</i>${c>=0?'▲':'▼'} ${usd(Math.abs(c),MK[m].d)}</span>`}).join('')}</div>`;
+  if(s==='live') return `<div class="kick live"><span class="livedot">LIVE · 2ND HALF</span><b>${n?`${n.result}. ${n[n.win]} wins.`:'The report is out.'}</b>${moves}<span>Metals settle ${g.settle} ET</span></div>`;
+  if(s==='final') return `<div class="kick fin"><small>FINAL · ${g.settle} ET</small><b>${n?`${n.result}. ${n[n.win]} won.`:'Final'}</b>${moves}</div>`;
+  if(g.id===FEAT&&clock==='pre') return `<div class="kick soon"><small>KICKOFF IN</small><div class="cd num"><b>${Math.floor(kleft/60)}:${String(kleft%60).padStart(2,'0')}</b></div></div>`;
+  return `<div class="kick"><small>KICKOFF IN</small><div class="cd num"><b>${k.d}</b>d <b>${k.h}</b>h <b>${k.m}</b>m</div></div>`;
+}
+function gameCard(g){
+  const s=stateOf(g), n=g.num, k=kick(g), over=s!=='pre', soon=g.id===FEAT&&clock==='pre';
+  const chip = s==='live' ? `<div class="rclock hot">LIVE</div>` : s==='final' ? `<div class="rclock">FINAL</div>`
+    : soon ? `<div class="rclock hot num">${Math.floor(kleft/60)}:${String(kleft%60).padStart(2,'0')}</div>` : `<div class="rclock sm num">${k.d}d ${k.h}h</div>`;
+  const GL=Math.round(MK.gold.spot/5)*5, gp=prob('gold',GL,g), gnow=px('gold',g);
+  const rows = g.q ? [['yes',gp,`Above ${usd(GL,0)}`,s==='pre'?`Gold at ${g.settle} ET, ${g.gap||'one hour after'}`:`Gold now ${usd(gnow,0)}`],['no',1-gp,`${usd(GL,0)} or below`,s==='pre'?`Gold now ${usd(gnow,0)}`:`Decided ${g.settle} ET`]].map(([x,p,t,l])=>{ const won=(gnow>GL)===(x==='yes');
+      return `<div class="opt"><div class="nm">${t}<small>${l}</small><u style="width:${Math.round(p*100)}%;background:var(--${x==='yes'?'green':'red'})"></u></div>
+      <button class="mult num ${s==='final'?(won?'won':'lost'):''}" data-cl="${x}" data-g="${g.id}" data-l="${GL}">${s==='final'?(won?'Won':'–'):mult(ask(p))}</button></div>`; }).join('')
+    : n ? [['a',n.pa,n.la],['b',1-n.pa,n.lb]].map(([x,p,l])=>`<div class="opt"><div class="nm">${n[x]}<small>${l}</small><u style="width:${Math.round(p*100)}%;background:var(--${x==='a'?'green':'red'})"></u></div>
+      <button class="mult num ${over?(n.win===x?'won':'lost'):''}">${over?(n.win===x?'Won':'–'):mult(ask(p))}</button></div>`).join('') : '';
+  const moves = over ? `<div class="moves num">${g.mk.map(m=>{const c=px(m,g)-MK[m].spot;return `<span class="${c>=0?'up':'dn'}"><i>${MK[m].name}</i>${c>=0?'▲':'▼'} ${usd(Math.abs(c),MK[m].d)}</span>`}).join('')}</div>` : '';
+  return `<div class="card tap gm ${s==='live'?'dark':''}" data-game="${g.id}">
+    <div class="chead"><div class="tile ev">${ic('chart','')}</div><div style="flex:1"><div class="eyebrow or">Game Day</div><div class="sub">${over?(s==='live'?`Metals settle ${g.settle} ET`:`Final · ${g.settle} ET`):when(g)}</div></div>${chip}</div>
+    <div class="ttl">${over&&n?`${n.result}. ${n[n.win]} ${s==='live'?'wins':'won'}.`:(g.q||g.name)}</div>${!over&&g.q2?`<div class="q2">${g.q2}</div>`:''}${moves}${rows}
+    <div class="cfoot"><span>${over?'':g.q?`${Math.round(gp*100)}% of traders on Above`:`${Math.round((n?n.pa:.5)*100)}% of traders on ${n?n.a:'over'}`}</span>${mets(g.mk)}</div>
+    ${s==='pre'?`<div class="learn"><div class="eyebrow">Why this day matters</div><p>${g.why||g.what}</p>${g.stake?`<p class="last">${g.stake}</p>`:''}<span>Both sides, explained ${ic('fwd')}</span></div>`:''}</div>`;
+}
+function roundCard(){
+  const up=rUp(), d=R.px-R.start, fin=R.phase==='final', pos=clamp(50+d*14,6,94);
+  return `<div class="card rd" id="roundCard"><div class="chead"><div class="tile gold">GLD</div><div style="flex:1"><div class="eyebrow">Metals · 15 min</div><div class="sub">${fin?`Next round in 0:0${Math.max(R.hold,0)}`:`Closes ${rClose()} ET`}</div></div>
+      <div class="rclock num ${R.left<=120&&!fin?'hot':''}">${fin?'FINAL':rClock()}</div></div>
+    <div class="ttl" style="margin:12px 0 0">Gold price up in next 15 mins?</div>
+    <div class="score"><b class="num">${usd(R.px)}</b><span class="num ${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${usd(Math.abs(d))}</span></div>
+    <div class="tug"><i class="${d>=0?'g':'r'}" style="${d>=0?`left:50%;width:${pos-50}%`:`left:${pos}%;width:${50-pos}%`}"></i><u></u><em style="left:${pos}%"></em></div>
+    <div class="tugl num"><span>Down</span><span>Target price ${usd(R.start)}</span><span>Up</span></div>
+    <div class="vs"><button class="sd a ${fin?(R.last==='u'?'won':'lost'):''}" ${fin?'':'data-round="up"'}><small>UP</small><b class="num">${fin?(R.last==='u'?'WON':'–'):mult(ask(up))}</b></button><span>vs</span>
+      <button class="sd b ${fin?(R.last==='d'?'won':'lost'):''}" ${fin?'':'data-round="down"'}><small>DOWN</small><b class="num">${fin?(R.last==='d'?'WON':'–'):mult(ask(1-up))}</b></button></div>
+    ${fin?`<div class="nextr">Gold finished ${R.last==='u'?'up':'down'}. Next round closes ${rClose(R.n+1)} ET.</div>`:crowd(R.crowd,'Up','Down')}
+    <div class="form"><span>Last 6 rounds</span>${R.hist.map(h=>`<i class="${h}">${h==='u'?'▲':'▼'}</i>`).join('')}</div></div>`;
+}
+function schedule(list){
+  const count={}; for(const g of GAMES) count[g.day]=(count[g.day]||0)+1;
+  let h='', d='';
+  for(const g of list){ if(g.day!==d){ if(d) h+='</div>'; d=g.day; h+=`<div class="day">${d.toUpperCase()}${g.big?' <b>· THE BIG ONE</b>':count[d]>=3?` <b>· ${count[d]===3?'TRIPLE-HEADER':count[d]+' GAMES'}</b>`:''}</div><div class="card plain">`; }
+    h+=`<div class="g" data-game="${g.id}"><div class="tm num">${g.rep||g.settle}<small>${stateOf(g)==='live'?'<span class="livedot">LIVE</span>':stateOf(g)==='final'?'Final':g.rep?'Kickoff':'Decision'}</small></div><div class="nm">${g.name}${g.num?`<span class="vsmini">${g.num.a} vs ${g.num.b}</span>`:''}${mets(g.mk)}</div>${remBtn(g.id)}</div>`; }
+  return h + '</div>';
+}
+const header = () => `<div class="top">${ic('menu')}<div class="word">Kalshi</div><button class="pillbtn" data-na="1">Concept demo</button><div class="bellw">${ic('bell')}<i>${reminders.size||''}</i></div></div>`;
+
+// ---- screens
+function renderExplore(){
+  const cats=['FOR YOU','SPORTS','COMMODITIES','CULTURE','CRYPTO','POLITICS'];
+  let body;
+  if(cat==='FOR YOU'){
+    const fedDay = clock!=='week';
+    body = `<div class="rail">${gameCard(game(FEAT))+roundCard()}</div><div class="dots"><i class="on"></i><i></i></div>
+      <div class="card orange tap" data-game="${fedDay?FEAT:'fed'}"><div class="nx"><div><div class="eyebrow or">${fedDay?'Game day':'The big one · Jan 27'}</div><div class="ttl" style="margin:6px 0 0">${clock==='final'?'Final. Gold fell $'+Math.abs(Math.round(px('gold',game(FEAT))-MK.gold.spot))+' on PPI.':clock==='live'?'PPI is out. Metals are live.':fedDay?'The 8:30 round is not a normal round. PPI drops.':'Fed decision. Last time gold fell 2.5%.'}</div></div><div class="arrow">${ic('fwd')}</div></div></div>
+      <div class="card tap" data-cat="COMMODITIES"><div class="promo"><div style="flex:1"><div class="eyebrow gr">Game Day</div><div class="ttl">10 games this week. Thursday is a triple-header.</div></div><div class="tile game">${ic('cal','')}</div></div></div>`;
+  } else if(cat==='COMMODITIES'){
+    body = `<div class="sh" style="padding-bottom:12px"><div class="eyebrow or">Game Day</div><div class="ttl big">Next up</div></div>${gameCard(game(FEAT))}
+      <div class="sh"><div class="ttl big" style="font-size:28px">This week's slate</div><div class="sub">Every report and decision with a market on it.</div></div>${schedule(GAMES)}`;
+  } else body = `<div class="empty"><b>${cat[0]+cat.slice(1).toLowerCase()}</b>Not part of this concept.<br>Open FOR YOU or COMMODITIES.</div>`;
+  $('sExplore').innerHTML = header() + `<div class="cats">${cats.map(c=>`<button data-cat="${c}" class="${c===cat?'on':''}">${c}</button>`).join('')}</div>` + body + `<div class="concept">Unofficial concept. Simulated prices.</div>`;
+}
+function renderLive(){
+  const g=game(FEAT);
+  const rest = GAMES.slice(0,5);
+  $('sLive').innerHTML = `<div class="top">${ic('menu')}<div class="word">Kalshi</div></div><div class="cats"><button data-na="1">SPORTS</button><button class="on">COMMODITIES</button></div>
+    <div class="sechd">LIVE NOW</div>${clock==='live'?gameCard(g):''}${roundCard()}<div class="sechd" style="padding-bottom:0">UP NEXT</div>${schedule(rest)}`;
+}
+function renderPortfolio(){
+  const open=positions.filter(p=>!p.done), done=positions.filter(p=>p.done), w=done.filter(p=>p.won).length;
+  const row = p => { const v=p.val();
+    const right = p.done ? `<em class="${p.won?'up':''}" style="${p.won?'':'color:#999'}">${p.won?'+'+usd(p.n-p.cost):'−'+usd(p.cost)}<small>${p.won?'Paid '+usd(p.n):'Missed'}</small></em>`
+      : `<em class="num">${usd(v)}<small class="${v>=p.cost?'up':'dn'}">${v>=p.cost?'+':'−'}${usd(Math.abs(v-p.cost))}</small></em>`;
+    return `<div class="pos" ${p.gid?`data-game="${p.gid}"`:''}><div class="tile ${p.tile}">${p.code}</div><div><b>${p.title}</b><span>${p.sub()} · ${p.n} contracts</span></div>${right}</div>`; };
+  $('sPortfolio').innerHTML = `<div class="top">${ic('menu')}<div class="word">Kalshi</div></div><div class="bal"><b class="num">${usd(balance)}</b><span>Cash · simulated balance${done.length?` · Record ${w}–${done.length-w}`:''}</span></div>`
+    + (positions.length ? (open.length?`<div class="sechd">OPEN</div>`+[...new Set(open.map(p=>p.gid||''))].map(id=>{ const ps=open.filter(p=>(p.gid||'')===id), g=id&&game(id);
+          return `<div class="card plain">${g?`<div class="ghd"><div><b>${g.name}</b><span>Game Day · ${g.day} · ${ps.length} pick${ps.length>1?'s':''}</span></div><em class="num">${usd(ps.reduce((a,p)=>a+p.n,0))}<small>if every pick lands</small></em></div>`:''}${ps.map(row).join('')}</div>`; }).join(''):'') + (done.length?`<div class="sechd">SETTLED</div><div class="card plain">${done.slice().reverse().map(row).join('')}</div>`:'')
+       : `<div class="empty"><b>No positions yet</b>Take a side on a round or a game and it shows up here with the time it gets decided.</div>`)
+    + `<div class="card orange tap" data-cat="COMMODITIES" style="margin-top:14px"><div class="nx"><div><div class="eyebrow or">Game Day</div><div class="ttl" style="margin:6px 0 0">See this week's slate</div></div><div class="arrow">${ic('fwd')}</div></div></div>`;
+}
+function renderGame(soft){
+  const g=cur, s=stateOf(g), k=MK[mkt], p=px(mkt,g), chg=p-k.spot, ls=linesOf(mkt,g);
+  let mid;
+  if(s==='final'){
+    const i=GAMES.indexOf(g), nx=GAMES.slice(i+1).find(x=>x.mk.includes(mkt));
+    mid = `<div class="pxb"><b class="num">${usd(p,k.d)}</b><span class="chg num ${chg>=0?'up':'dn'}">${chg>=0?'▲':'▼'} ${usd(Math.abs(chg),k.d)}</span><p>${k.name} at the final whistle, ${g.settle} ET.</p></div>
+      <div class="sechd">KEEP GOING</div>
+      ${nx?`<div class="card tap" data-game="${nx.id}"><div class="nx"><div><b>Next game: ${nx.name}</b><span>${when(nx)}</span></div><div class="arrow">${ic('fwd')}</div></div></div>`:''}
+      <div class="card plain tap" data-na="daily"><div class="nx"><div><b>${k.name} by 5:00 PM today</b><span>Same lines on the daily market</span></div><div class="arrow">${ic('fwd')}</div></div></div>
+      <div class="card plain tap" data-na="weekly"><div class="nx"><div><b>${k.name} by Friday</b><span>Same lines on the weekly market</span></div><div class="arrow">${ic('fwd')}</div></div></div>`;
+  } else {
+    const pts=paths[mkt], lo=Math.min(...pts), hi=Math.max(...pts), r=(hi-lo)||1, n=Math.max(pts.length-1,1);
+    mid = `<div class="pxb"><b class="num">${usd(p,k.d)}</b>${s==='live'?`<span class="chg num ${chg>=0?'up':'dn'}">${chg>=0?'▲':'▼'} ${usd(Math.abs(chg),k.d)} since kickoff</span>`:''}
+      <p>${s==='live'?`<span class="livedot">LIVE</span> · settles ${g.settle} ET`:`${k.name} now. These lines are decided at ${g.settle} ET, ${g.gap}.`}</p>
+      ${s==='live'?`<svg viewBox="0 0 340 70" preserveAspectRatio="none"><polyline points="${pts.map((v,i)=>`${(i/n*340).toFixed(1)},${(64-(v-lo)/r*56).toFixed(1)}`).join(' ')}" fill="none" stroke="${chg>=0?'#0aab76':'#d63c33'}" stroke-width="2.2"/></svg>`:''}</div>`;
+  }
+  const near = ls.reduce((a,l)=>Math.abs(l-p)<Math.abs(a-p)?l:a);
+  const rows = ls.map(l=>{ const q=prob(mkt,l,g), d=l-p, fin=s==='final';
+    return `<div class="ln ${l===near&&!fin?'near':''}"><div class="nm num">Over ${usd(l,k.d)}<small>${fin?(d<0?`cleared by ${usd(-d,k.d)}`:`missed by ${usd(d,k.d)}`):(d<0?`${usd(-d,k.d)} below the price`:`needs +${usd(d,k.d)}`)}</small></div>
+      <div class="pc num">${fin?(p>l?'Paid':'–'):Math.round(q*100)+'%'}</div>
+      <button class="yn y num" data-l="${l}" data-s="yes" ${fin?'disabled':''}>${fin?(p>l?'$1':'$0'):'Yes '+cents(ask(q))}</button>
+      <button class="yn n num" data-l="${l}" data-s="no" ${fin?'disabled':''}>${fin?(p>l?'$0':'$1'):'No '+cents(ask(1-q))}</button></div>`; }).join('');
+  const html = `<div class="gbar"><button id="gBack" aria-label="Back">${ic('back')}</button><div style="display:flex;gap:6px">${remBtn(g.id)}<button data-na="1">${ic('share')}</button></div></div>
+    <div class="gh"><div class="chead"><div class="tile ev">${ic('chart','')}</div><div><div class="eyebrow or">Game Day · ${g.kind}</div><div class="sub">${when(g)}</div></div></div>
+      <div class="ttl big" style="margin-top:12px">${g.name}</div><p>${g.what}</p></div>
+    <div class="hero">${banner(g)}${g.num?`${versus(g,true)}<div class="hint">${g.num.a} means ${g.num.line}. This side closes at kickoff.</div>`:''}${g.stake?`<div class="stake">${g.stake}</div>`:''}</div>
+    <div class="sechd">${s==='pre'?'2ND HALF · THE REACTION':s==='live'?'2ND HALF · LIVE':'RESULTS'}</div>
+    <div class="mtabs" style="padding-top:0">${g.mk.map(m=>`<button data-m="${m}" class="${m===mkt?'on':''}">${MK[m].name}</button>`).join('')}</div>
+    ${mid}
+    <div class="lhead"><span>${s==='final'?'Results':'Lines'}</span><span>Chance</span><span></span><span></span></div>${rows}
+    ${g.mk.includes('gold')&&s==='pre'&&g.rep?`<div class="card plain bigr"><div class="chead"><div class="tile gold">GLD</div><div style="flex:1"><div class="eyebrow">The ${g.rep.split(' ')[0]} round</div><b>Gold 15 min, ${g.rep.split(' ')[0]} to ${plus15(g.rep)}</b><span>The first round after the number. Opens at kickoff.</span></div>${remBtn(g.id)}</div></div>`:''}
+    ${s==='pre'&&g.cases?['a','b'].map(x=>`<div class="card plain deb"><div class="eyebrow ${x==='a'?'gr':''}" style="${x==='b'?'color:var(--red)':''}">The case for ${g.num[x]}</div>
+      <div class="take"><div class="av" style="background:${x==='a'?'#0aab76':'#d63c33'}">▶</div><div><b>Economist ${x.toUpperCase()} · 60 seconds</b><span>Why they are taking ${g.num[x]}.</span></div></div>
+      ${g.cases[x].map(c=>`<div class="read"><b>${c}</b><span>Example read</span></div>`).join('')}
+      <button class="sidebtn ${x}" data-num="${x}">Take ${g.num[x]} · ${mult(ask(x==='a'?g.num.pa:1-g.num.pa))}</button>
+      <small>Placeholder content. The real version uses named experts and real articles, one set per side.</small></div>`).join(''):''}
+    ${s!=='final'&&!g.cases?`<div class="card plain deb"><div class="eyebrow">The matchup</div><h6>Two takes on ${g.name}</h6>
+      <div class="take"><div class="av" style="background:#0aab76">A</div><div><b>Economist A · says over</b><span>Makes the case that ${k.name.toLowerCase()} finishes above ${usd(near,k.d)}.</span></div><button style="color:var(--green)" data-take="yes" data-l="${near}">Side with A</button></div>
+      <div class="take"><div class="av" style="background:#d63c33">B</div><div><b>Economist B · says under</b><span>Makes the case that it finishes at or below ${usd(near,k.d)}.</span></div><button style="color:var(--red)" data-take="no" data-l="${near}">Side with B</button></div>
+      <small>Placeholder. In the real product this is a 60-second clip from each of two named experts.</small></div>`:''}
+    <div class="card plain rules"><div class="eyebrow">What decides it</div><dl>
+      <dt>Final score</dt><dd>${k.name}'s price at ${g.settle} ET<small>${g.gap[0].toUpperCase()+g.gap.slice(1)}. One moment in time.</small></dd>
+      <dt>Source</dt><dd>${k.src}<small>One-minute close, ${k.unit}.</small></dd>
+      <dt>Ties</dt><dd>Exactly on the line pays No<small>It has to finish above.</small></dd></dl></div>
+    <div class="concept">Unofficial concept. Simulated prices.</div>`;
+  const sc=$('sGame'), y=sc.scrollTop; sc.innerHTML=html; if(soft) sc.scrollTop=y;
+}
+function render(soft){
+  if(soft && $('phone').classList.contains('open')){ if(tk) renderTicket(); return; }      // keep the ticket's prices fresh, don't repaint under it
+  const onGame = !!cur;
+  for(const s of ['Explore','Live','Portfolio']) $('s'+s).classList.toggle('on', !onGame && tab===s);
+  $('sGame').classList.toggle('on', onGame); $('dock').style.display = onGame?'none':'';
+  [...$('tabs').children].forEach(b=>b.classList.toggle('on', b.dataset.t===tab));
+  $('amtTab').textContent = '$'+Math.round(balance);
+  const keep = (id,fn) => { const el=$(id), r=el.querySelector('.rail'), x=r?r.scrollLeft:0, y=el.scrollTop; fn(); const r2=el.querySelector('.rail'); if(r2) r2.scrollLeft=x; if(soft) el.scrollTop=y; };
+  if(onGame){ if(!soft || stateOf(cur)==='live' || (cur.id===FEAT&&clock==='pre')) renderGame(soft); }
+  else if(tab==='Explore'){ if(!soft || cat==='FOR YOU' || clock!=='week') keep('sExplore',renderExplore); }
+  else if(tab==='Live') keep('sLive',renderLive); else keep('sPortfolio',renderPortfolio);
+}
+function openGame(id){ cur=game(id); if(!cur.mk.includes(mkt)) mkt=cur.mk[0]; render(); $('sGame').scrollTop=0; }
+
+// ---- one click handler for the whole phone
+$('phone').addEventListener('click', e => {
+  const t=e.target;
+  const rem=t.closest('[data-rem]'); if(rem){ const id=rem.dataset.rem, g=game(id); reminders.has(id)?reminders.delete(id):reminders.add(id); toast(reminders.has(id)?`We'll remind you 10 minutes before ${g.name}.`:`Reminder off for ${g.name}.`); render(); return; }
+  if(t.closest('#gBack')){ cur=null; render(); return; }
+  const rb=t.closest('[data-round]'); if(rb){ ticketRound(rb.dataset.round); return; }
+  const nb=t.closest('[data-num]'); if(nb){ ticketNum(nb.dataset.num); return; }
+  const m=t.closest('[data-m]'); if(m){ mkt=m.dataset.m; render(); return; }
+  const tkb=t.closest('[data-take]'); if(tkb){ ticketLine(+tkb.dataset.l, tkb.dataset.take); return; }
+  const yn=t.closest('.yn'); if(yn){ if(!yn.disabled) ticketLine(+yn.dataset.l, yn.dataset.s); return; }
+  const tb=t.closest('#tabs button'); if(tb){ if(['Invest','Social'].includes(tb.dataset.t)){ toast('Not part of this concept.'); return; } tab=tb.dataset.t; cur=null; render(); $('s'+tab).scrollTop=0; return; }
+  const c=t.closest('[data-cat]'); if(c){ cat=c.dataset.cat; tab='Explore'; cur=null; render(); $('sExplore').scrollTop=0; return; }
+  const cl=t.closest('[data-cl]'); if(cl){ const c0=cur, m0=mkt; cur=game(cl.dataset.g); mkt='gold'; ticketLine(+cl.dataset.l, cl.dataset.cl); cur=c0; mkt=m0; return; }
+  const g=t.closest('[data-game]'); if(g){ openGame(g.dataset.game); return; }
+  const na=t.closest('[data-na]'); if(na){ const v=na.dataset.na; toast(v==='daily'||v==='weekly'?`Would open the ${MK[mkt].name.toLowerCase()} ${v} market with these lines.`:'Not part of this concept.'); return; }
+  if(t.closest('#search')) toast('Not part of this concept.');
+});
+$('play').onclick = () => { cur=null; tab='Explore'; cat='FOR YOU'; setClock(clock==='week'?'pre':'week'); $('sExplore').scrollTop=0; const r=$('sExplore').querySelector('.rail'); if(r) r.scrollLeft=0; };
+
+// ---- ticket. One sheet, three kinds of trade: a round, the number, a metal line.
+let tk=null;
+function openTicket(spec){ tk=spec; $('amt').value=25; renderTicket(); $('phone').classList.add('open'); }
+function ticketRound(side){ const n=R.n;
+  openTicket({tile:'gold', code:'GLD', ev:`Metals · 15 min · closes ${rClose(n)} ET`, title:'Gold price up in next 15 mins?', side, when:()=>R.phase==='final'||R.n!==n?'Round over':`In ${rClock()}`,
+    sides:[['up','UP',()=>rUp()],['down','DOWN',()=>1-rUp()]], closed:()=>R.phase==='final'||R.n!==n,
+    make:(s,n2,cost)=>({key:'round', side:s, tile:'gold', code:'GLD', title:`Gold 15 min · ${s==='up'?'Up':'Down'}`, sub:()=>`closes ${rClose(n)} ET`, n:n2, cost, val:()=>n2*(s==='up'?rUp():1-rUp())}) }); }
+function ticketNum(side){ const g=cur, q=g.num;
+  openTicket({tile:'ev', code:'', ev:g.name, title:`${q.a} or ${q.b}?`, side, when:()=>`${g.short} ${g.rep} ET`,
+    gid:g.id, fast:()=>g.id===FEAT&&clock==='pre' ? `Closes at kickoff in ${Math.floor(kleft/60)}:${String(kleft%60).padStart(2,'0')}. After that this side is locked.` : '',
+    sides:[['a',q.a.toUpperCase(),()=>q.pa],['b',q.b.toUpperCase(),()=>1-q.pa]], closed:()=>stateOf(g)!=='pre',
+    make:(s,n2,cost)=>({key:'num', gid:g.id, side:s, tile:'ev', code:'%', title:`${g.name} · ${q[s]}`, sub:()=>`decided ${g.short} ${g.rep} ET`, n:n2, cost, val:()=>n2*(s==='a'?q.pa:1-q.pa)}) }); }
+function ticketLine(line, side){ const g=cur, m=mkt, k=MK[m];
+  openTicket({tile:m, code:k.code, ev:g.name, title:`${k.name} over ${usd(line,k.d)}`, side, when:()=>`${g.short} ${g.settle} ET`,
+    gid:g.id, fast:()=>stateOf(g)==='live' ? 'The number just landed and prices are moving fast. Your order only fills at the protected price or better.' : (g.id===FEAT&&clock==='pre' ? 'Kickoff is close. This price can jump when the number lands.' : ''),
+    sides:[['yes','YES',()=>prob(m,line,g)],['no','NO',()=>1-prob(m,line,g)]], closed:()=>stateOf(g)==='final',
+    make:(s,n2,cost)=>({key:'line', gid:g.id, m, line, side:s, tile:m, code:k.code, title:`${k.name} over ${usd(line,k.d)} · ${s==='yes'?'Yes':'No'}`, sub:()=>`${g.name} · ${stateOf(g)==='final'?'final':'decided '+g.short+' '+g.settle+' ET'}`, n:n2, cost, val:()=>n2*(s==='yes'?prob(m,line,g):1-prob(m,line,g))}) }); }
+function renderTicket(){
+  const [by,bn]=$('side2').children, [sa,sb]=tk.sides, pick=tk.sides.find(s=>s[0]===tk.side), q=pick[2](), price=ask(q);
+  $('tTile').className='tile '+tk.tile; $('tTile').innerHTML=tk.code||ic('chart','');
+  $('tEv').textContent=tk.ev; $('tTitle').textContent=tk.title;
+  by.textContent=`${sa[1]} ${cents(ask(sa[2]()))}`; bn.textContent=`${sb[1]} ${cents(ask(sb[2]()))}`; by.dataset.s=sa[0]; bn.dataset.s=sb[0];
+  by.classList.toggle('on',tk.side===sa[0]); bn.classList.toggle('on',tk.side===sb[0]);
+  const amt=Math.max(0,parseFloat($('amt').value)||0), n=Math.floor(amt/price), shut=tk.closed();
+  $('tOdds').textContent=Math.round(q*100)+'% chance'; $('tWhen').textContent=tk.when(); $('tPay').textContent=usd(n);
+  $('place').disabled=shut||!n||n*price>balance; $('place').textContent = shut?'Closed':n*price>balance?'Not enough cash':`Buy ${pick[1][0]+pick[1].slice(1).toLowerCase()}`;
+  const f=tk.fast?tk.fast():'', mine=tk.gid?positions.filter(p=>p.gid===tk.gid&&!p.done):[];
+  $('tFast').textContent=f; $('tFast').style.display=f?'block':'none';
+  $('tProtRow').style.display=tk.gid?'flex':'none'; $('tProt').textContent=`Fills at ${cents(Math.min(.99,price+.03))} or better`;
+  $('tGameRow').style.display=mine.length?'flex':'none'; $('tGame').textContent=`${mine.length} pick${mine.length>1?'s':''} · ${usd(mine.reduce((a,p)=>a+p.cost,0))} in`;
+  tk.n=n; tk.price=price;
+}
+$('side2').onclick = e => { const s=e.target.dataset.s; if(s){ tk.side=s; renderTicket(); } };
+$('amt').oninput = renderTicket;
+$('scrim').onclick = () => { $('phone').classList.remove('open'); render(); };
+$('place').onclick = () => {
+  const cost=tk.n*tk.price; balance-=cost; positions.push(tk.make(tk.side,tk.n,cost));
+  const lab=tk.sides.find(s=>s[0]===tk.side)[1];
+  $('phone').classList.remove('open'); render();
+  toast(`Bought ${tk.n} ${lab[0]+lab.slice(1).toLowerCase()} at ${cents(tk.price)}. Decided: ${tk.when()}.`);
+};
+
+render();
+let timer=setInterval(tick,1000);
+// screenshot helpers
+const Q=new URLSearchParams(location.search);
+if(Q.get('tall')) $('phone').style.height=Q.get('tall')+'px';
+if(Q.get('freeze')) clearInterval(timer);
+window.T={get s(){return {clock,kleft,balance,tab,cur:cur&&cur.id,positions:positions.map(p=>({t:p.title,done:!!p.done,won:!!p.won})),R:{n:R.n,left:R.left}}}};
+if(Q.get('rfinal')){ R.left=15; roundTick(); }
+if(Q.get('state')){ setClock(Q.get('state')); if(Q.get('state')==='live') for(let i=0;i<12;i++) dropStep(); }
+if(Q.get('cat')) cat=Q.get('cat');
+if(Q.get('tab')) tab=Q.get('tab');
+if(Q.get('game')) cur=game(Q.get('game'));
+render();
+if(Q.get('ticket')==='round') ticketRound('up');
+if(Q.get('ticket')==='num') ticketNum('a');
+</script>
+</body>
+</html>
